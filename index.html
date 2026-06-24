@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Love Letter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #140816;
+      --bg2: #2a102d;
+      --bg3: #4f1f4b;
+      --card: rgba(255,255,255,0.1);
+      --card-strong: rgba(255,255,255,0.16);
+      --text: #fff7fb;
+      --muted: #f4d9e9;
+      --accent: #ff6fb5;
+      --accent2: #ffd166;
+      --line: rgba(255,255,255,0.18);
+      --shadow: 0 18px 60px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,111,181,0.28), transparent 30%),
+        radial-gradient(circle at top right, rgba(255,209,102,0.18), transparent 26%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 45%, var(--bg3));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .floating-hearts, .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-hearts span, .sparkles span {
+      position: absolute;
+      opacity: 0.6;
+      animation: floatUp linear infinite;
+    }
+
+    .sparkles span {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.8);
+      box-shadow: 0 0 14px rgba(255,255,255,0.9);
+      animation-name: twinkle;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh) scale(0.7) rotate(0deg); }
+      to { transform: translateY(-15vh) scale(1.15) rotate(18deg); }
+    }
+
+    @keyframes twinkle {
+      0%,100% { transform: scale(0.6); opacity: 0.25; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(20, 8, 22, 0.45);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255,111,181,0.95), rgba(255,209,102,0.85));
+      box-shadow: 0 10px 25px rgba(255,111,181,0.38);
+      color: white;
+      font-size: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a, .play-btn {
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.08);
+      transition: 0.25s ease;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover, .play-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.14); }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 44px 18px 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .shell {
+      width: min(1120px, 100%);
+      position: relative;
+    }
+
+    .heart-top {
+      position: absolute;
+      top: -62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 148px;
+      height: 136px;
+      filter: drop-shadow(0 14px 28px rgba(255,111,181,0.34));
+      z-index: 3;
+    }
+
+    .heart-top img, .heart-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .heart-clip {
+      width: 100%;
+      height: 100%;
+      clip-path: path('M 74 130 C 20 90 -6 62 5 30 C 14 4 44 -4 74 24 C 104 -4 134 4 143 30 C 154 62 128 90 74 130 Z');
+      overflow: hidden;
+      border: 4px solid rgba(255,255,255,0.82);
+      background: linear-gradient(135deg, #ffc0dd, #fff0f7);
+    }
+
+    .letter-card {
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.07));
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      border-radius: 36px;
+      overflow: hidden;
+    }
+
+    .letter-card::before, .letter-card::after {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 226, 238, 0.18);
+      border-radius: 28px;
+      pointer-events: none;
+    }
+
+    .letter-card::after {
+      inset: 30px;
+      border-style: dashed;
+      opacity: 0.55;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      padding: 72px 36px 36px;
+      align-items: center;
+    }
+
+    .title-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(46px, 8vw, 92px);
+      line-height: 1;
+      margin: 0 0 12px;
+      color: #fff4fa;
+      text-shadow: 0 8px 18px rgba(0,0,0,0.24);
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--muted);
+    }
+
+    .love-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #fff3f8;
+    }
+
+    .letter-body {
+      display: grid;
+      gap: 12px;
+      color: #fff9fc;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .letter-body p {
+      margin: 0;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      padding: 14px 16px;
+      border-radius: 18px;
+    }
+
+    .signature {
+      margin-top: 18px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: #ffe7f3;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mini-card, .photo-card, .note-card, .music-card, .final-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.18);
+    }
+
+    .mini-card h3, .music-card h2, .final-card h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .reasons {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .photo-card {
+      text-align: center;
+    }
+
+    .heart-photo {
+      width: min(260px, 100%);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 16px 28px rgba(255,111,181,0.24));
+    }
+
+    .placeholder-text {
+      font-size: 14px;
+      color: #ffe0ee;
+      opacity: 0.92;
+    }
+
+    .gallery-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 34px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .section-title h1, .section-title h2 {
+      margin: 0;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(36px, 6vw, 72px);
+      line-height: 1.05;
+    }
+
+    .section-title p {
+      margin: 10px auto 0;
+      max-width: 720px;
+      color: var(--muted);
+    }
+
+    .rotating-stage {
+      width: min(780px, 100%);
+      height: min(78vw, 620px);
+      margin: 10px auto 0;
+      perspective: 1300px;
+      display: grid;
+      place-items: center;
+    }
+
+    .carousel {
+      width: 280px;
+      height: 360px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spin 24s linear infinite;
+    }
+
+    .carousel.paused { animation-play-state: paused; }
+
+    @keyframes spin {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    .carousel figure {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+      background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+      transform: rotateY(calc(var(--i) * 60deg)) translateZ(340px);
+    }
+
+    .carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .img-label {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(20, 8, 22, 0.56);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 14px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .controls button, .controls label {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .controls input[type="range"] {
+      width: 180px;
+      accent-color: var(--accent);
+      vertical-align: middle;
+    }
+
+    .music-card {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+      filter: hue-rotate(-12deg) saturate(1.3);
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      padding: 34px;
+      align-items: center;
+    }
+
+    .final-photo {
+      aspect-ratio: 4/5;
+      border-radius: 32px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: var(--shadow);
+    }
+
+    .final-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .final-quote {
+      font-size: 17px;
+      line-height: 1.9;
+      color: #fff8fb;
+    }
+
+    .final-quote p {
+      margin: 0 0 14px;
+      padding: 14px 16px;
+      border-left: 3px solid rgba(255, 209, 102, 0.55);
+      background: rgba(255,255,255,0.05);
+      border-radius: 18px;
+    }
+
+    .footer-line {
+      text-align: center;
+      color: #ffe5f2;
+      font-size: 14px;
+      padding: 18px;
+      opacity: 0.9;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,111,181,0.16);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #fff3f8;
+      font-size: 13px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .final-grid { grid-template-columns: 1fr; }
+      .hero-grid { padding-top: 86px; }
+      .carousel { width: 230px; height: 300px; }
+      .carousel figure { transform: rotateY(calc(var(--i) * 60deg)) translateZ(270px); }
+    }
+
+    @media (max-width: 600px) {
+      .page { padding-top: 28px; }
+      .hero-grid, .gallery-wrap, .final-grid { padding: 84px 18px 18px; }
+      .gallery-wrap, .final-grid { padding-top: 26px; }
+      .letter-card::before { inset: 10px; }
+      .letter-card::after { display: none; }
+      .nav-inner { justify-content: center; }
+      .controls { gap: 10px; }
+      .controls button, .controls label { width: 100%; text-align: center; }
+      .controls input[type="range"] { width: 100%; }
+      .rotating-stage { height: 420px; }
+      .carousel { width: 180px; height: 240px; }
+      .carousel figure { transform: rotateY(calc(var(--i) * 60deg)) translateZ(210px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true">
+    <span style="left:6%; animation-duration:17s; font-size:20px;">💖</span>
+    <span style="left:18%; animation-duration:22s; font-size:26px; animation-delay:-4s;">💕</span>
+    <span style="left:34%; animation-duration:19s; font-size:22px; animation-delay:-11s;">💗</span>
+    <span style="left:49%; animation-duration:24s; font-size:24px; animation-delay:-8s;">💘</span>
+    <span style="left:63%; animation-duration:20s; font-size:19px; animation-delay:-6s;">💞</span>
+    <span style="left:78%; animation-duration:26s; font-size:25px; animation-delay:-13s;">💓</span>
+    <span style="left:90%; animation-duration:18s; font-size:21px; animation-delay:-3s;">💝</span>
+  </div>
+
+  <div class="sparkles" aria-hidden="true">
+    <span style="top:14%; left:12%; animation-duration:3.2s;"></span>
+    <span style="top:24%; left:82%; animation-duration:2.7s;"></span>
+    <span style="top:40%; left:22%; animation-duration:3.8s;"></span>
+    <span style="top:58%; left:70%; animation-duration:2.9s;"></span>
+    <span style="top:74%; left:40%; animation-duration:4.1s;"></span>
+    <span style="top:86%; left:88%; animation-duration:3.1s;"></span>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark">❤</div>
+        <div>For My Love</div>
+      </div>
+      <div class="nav-links">
+        <a href="#page1">Love Letter</a>
+        <a href="#page2">Memories</a>
+        <a href="#page3">Forever</a>
+        <button class="play-btn" id="toggleMusic" type="button">Play Song</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page" id="page1">
+      <div class="shell">
+        <div class="heart-top">
+          <div class="heart-clip">
+            <img src="ChatGPT Image Jun 24, 2026, 11_44_26 PM.png" alt="Heart-shaped photo for the front page">
+          </div>
+        </div>
+
+        <div class="letter-card">
+          <div class="hero-grid">
+            <div>
+              <div class="love-pill">🎂🎉💖 A birthday surprise made with love 💖🎉🎂</div>
+              <h1 class="title-script">Happy Birthday, Meri Jaan</h1>
+              <p class="subtitle">A soft, dreamy love letter frame made to celebrate your smile, your heart, and every beautiful moment with you.</p>
+
+              <div class="letter-body">
+                <p>🎂🎉💖 Happy Birthday, Meri Jaan 💖🎉🎂</p>
+                <p>Aaj tumhara birthday hai, aur main dil se thank you bolna chahta hoon ki tum meri life ka hissa ho. ❤️</p>
+                <p>Tum sirf ek special person nahi ho, tum meri happiness 😊, meri strength 💪 aur meri sabse beautiful feeling 💕 ho.</p>
+                <p>✨ Tumhare saath har moment special lagta hai. 😊 Tumhari smile meri favorite hai, 🎶 tumhari voice mujhe sukoon deti hai, 🤗 aur tumhara saath meri life ko complete banata hai.</p>
+                <p>💭 Jab bhi main apne future ke baare mein sochta hoon, usmein tum hamesha mere saath hote ho. ❤️👫</p>
+                <p>🙏 Main dua karta hoon ki tumhari life mein hamesha happiness 😊, success 🌟, good health 🌿 aur endless love 💖 rahe.</p>
+                <p>🌈 Tumhare saare dreams poore hon aur tum hamesha aise hi smile karte raho 😊✨, kyunki tumhari smile meri duniya roshan kar deti hai. 🌍💫</p>
+                <p>💌 Thank you for loving me ❤️, understanding me 🤗 aur har situation mein mera saath dene ke liye. Main bahut lucky hoon ki meri life mein tum ho. 🍀💕</p>
+                <p>🎂💖 Happy Birthday, My Love 💖🎂 — ❤️ I love you more than words can ever explain.</p>
+                <p>🌹 Tum meri life ka sabse beautiful chapter ho, 🤲 meri sabse pyari dua ho, 💕 aur meri har khushi ki wajah ho. 💘 Main har din tumse aur zyada pyaar karta hoon.</p>
+                <p>🌟 May God bless you with all the happiness in the world. 😘❤️🎂🎁🎉💐✨</p>
+              </div>
+
+              <div class="signature">Forever Yours 💞<br>❤️ I Love You, Jaan ❤️</div>
+            </div>
+
+            <div class="hero-side">
+              <div class="photo-card">
+                <div class="heart-photo">
+                  <div class="heart-clip">
+                    <img src="ChatGPT Image Jun 24, 2026, 11_44_26 PM.png" alt="Special heart photo">
+                  </div>
+                </div>
+                <div class="placeholder-text">Assets folder me rakhi <strong>front-heart-image.jpg</strong> file yahan automatic show hogi.</div>
+              </div>
+
+              <div class="mini-card">
+                <h3>Why You Are So Special</h3>
+                <ul class="reasons">
+                  <li>💖 Tum meri daily happiness ho.</li>
+                  <li>🌙 Tumhari presence mujhe peace deti hai.</li>
+                  <li>✨ Tumhare saath simple moments bhi magical lagte hain.</li>
+                  <li>🤍 Tum meri life ka most beautiful part ho.</li>
+                </ul>
+              </div>
+
+              <div class="note-card">
+                <h3 style="margin-top:0;">Little Note</h3>
+                <p style="margin:0; color:var(--muted); line-height:1.8;">Is page ko love-letter frame style mein design kiya gaya hai, taaki ye normal birthday wish na lage balki ek yaad ban jaaye.</p>
+                <span class="tag">Made specially for her birthday</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page2">
+      <div class="shell letter-card">
+        <div class="gallery-wrap">
+          <div class="section-title">
+            <h2>Our Sweet Memories</h2>
+            <p>Yahaan 6 photos 360° style mein rotate hoti rahengi, aur assets folder me rakhi images automatic use hongi.</p>
+          </div>
+
+          <div class="rotating-stage">
+            <div class="carousel" id="carousel">
+              <figure style="--i:0"><img src="WhatsApp Image 2026-06-24 at 11.25.49 PM (1).jpeg" alt="Memory 1"><div class="img-label">Memory 1</div></figure>
+              <figure style="--i:1"><img src="WhatsApp Image 2026-06-24 at 11.25.49 PM.jpeg" alt="Memory 2"><div class="img-label">Memory 2</div></figure>
+              <figure style="--i:2"><img src="ChatGPT Image Jun 24, 2026, 11_44_26 PM.png" alt="Memory 3"><div class="img-label">Memory 3</div></figure>
+              <figure style="--i:3"><img src="WhatsApp Image 2026-06-24 at 11.25.49 PM (1).jpeg" alt="Memory 4"><div class="img-label">Memory 4</div></figure>
+              <figure style="--i:4"><img src="ChatGPT Image Jun 24, 2026, 11_44_35 PM.png" alt="Memory 5"><div class="img-label">Memory 5</div></figure>
+              <figure style="--i:5"><img src="WhatsApp Image 2026-06-24 at 11.25.49 PM.jpeg" alt="Memory 6"><div class="img-label">Memory 6</div></figure>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button type="button" id="spinToggle">Pause Rotation</button>
+            <button type="button" id="leftBtn">Rotate Left</button>
+            <button type="button" id="rightBtn">Rotate Right</button>
+            <label>Speed <input type="range" id="speedRange" min="8" max="40" value="24"></label>
+          </div>
+
+          <div class="music-card">
+            <h2>Our Song</h2>
+            <p style="margin:0; color:var(--muted);">Song automatic chalega agar file <strong>assets/song.mp3</strong> naam se folder me rakhi hai.</p>
+            <audio id="mainAudio" controls loop>
+              <source src="Video Project (1).mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page3">
+      <div class="shell letter-card">
+        <div class="final-grid">
+          <div class="final-photo">
+            <img src="8223.png" alt="Final special image">
+          </div>
+
+          <div class="final-card">
+            <h2>For You, Always</h2>
+            <div class="final-quote">
+              <p>Tumhari tasveer dekhkar bas ek hi feeling aati hai — kitni khubsurat ho tum, aur kitna lucky hoon main ki tum meri ho.</p>
+              <p>Yeh last page tumhare liye ek forever note hai, jo har baar khulne par tumhe yaad dilaye ki tum deeply loved ho.</p>
+              <p>Chahe kitne bhi busy days aayen, mera pyaar, meri respect aur meri dua tumhare saath hamesha rahegi.</p>
+              <p>Happy Birthday once again, meri jaan. Tumhari smile, tumhara dil aur tumhari presence meri duniya ka sabse pyara hissa hai.</p>
+            </div>
+            <span class="tag">You + Me = Forever kind of love</span>
+          </div>
+        </div>
+        <div class="footer-line">Made with love, soft lights, warm memories, and a heart full of wishes. 💖</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const audio = document.getElementById('mainAudio');
+    const musicBtn = document.getElementById('toggleMusic');
+    const carousel = document.getElementById('carousel');
+    const spinToggle = document.getElementById('spinToggle');
+    const speedRange = document.getElementById('speedRange');
+    const leftBtn = document.getElementById('leftBtn');
+    const rightBtn = document.getElementById('rightBtn');
+
+    let paused = false;
+    let manualRotation = 0;
+
+    musicBtn.addEventListener('click', async () => {
+      try {
+        if (audio.paused) {
+          await audio.play();
+          musicBtn.textContent = 'Pause Song';
+        } else {
+          audio.pause();
+          musicBtn.textContent = 'Play Song';
+        }
+      } catch (e) {
+        alert('Song file add karo: assets/song.mp3');
+      }
+    });
+
+    audio.addEventListener('play', () => musicBtn.textContent = 'Pause Song');
+    audio.addEventListener('pause', () => musicBtn.textContent = 'Play Song');
+
+    spinToggle.addEventListener('click', () => {
+      paused = !paused;
+      carousel.classList.toggle('paused', paused);
+      spinToggle.textContent = paused ? 'Resume Rotation' : 'Pause Rotation';
+    });
+
+    speedRange.addEventListener('input', (e) => {
+      carousel.style.animationDuration = `${e.target.value}s`;
+    });
+
+    function applyManualRotation(delta) {
+      manualRotation += delta;
+      carousel.style.transform = `rotateY(${manualRotation}deg)`;
+      carousel.style.animation = 'none';
+      paused = true;
+      carousel.classList.add('paused');
+      spinToggle.textContent = 'Resume Rotation';
+    }
+
+    leftBtn.addEventListener('click', () => applyManualRotation(-60));
+    rightBtn.addEventListener('click', () => applyManualRotation(60));
+
+    spinToggle.addEventListener('dblclick', () => {
+      carousel.style.animation = `spin ${speedRange.value}s linear infinite`;
+      manualRotation = 0;
+      paused = false;
+      carousel.classList.remove('paused');
+      spinToggle.textContent = 'Pause Rotation';
+    });
+  </script>
+</body>
+</html>
